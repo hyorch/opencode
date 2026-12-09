@@ -1,0 +1,2 @@
+# opencode
+opencode IA tool

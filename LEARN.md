@@ -71,6 +71,17 @@ SubAgents (agents executed by primary agents):
 
 You can paste images or text in TUI and ask model to process. You can paste SDD and work over the plan.
 
+## Custom Commands
+
+Ask OpenCode to create the custom command o create file inside project folder.  
+".opencode/command/command_name.md"  
+You also can create custom commands for all proyects.
+
+
+## Skills
+
+
+
 
 
 

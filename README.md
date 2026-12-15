@@ -1,3 +1,3 @@
-# Simple Fash App
+# Opencode and Agents
 
-App build with OpenCode
+Cursos de Opencode y Agentes

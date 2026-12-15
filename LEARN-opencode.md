@@ -164,6 +164,8 @@ Run "opencode server" to access OpenServer from remote browser.
 opencode stats --days 1
 opencode stats --models
 
+# FROM TUI
+!opencode stats --full --project
 ```
 
 

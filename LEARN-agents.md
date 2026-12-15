@@ -33,7 +33,20 @@ Versión mínima: en split(), cada persona paga total // número de personas. Na
 Cuando termines, ejecuta python -m unittest.
 ```
 
+## Paso 2. Crear Revisor
 
+Fichero **.opencode/agents/revisor.md**.
+
+```md
+---
+# Configuración para OpenCode
+description: Revisor para ... Usar después de cualquier cambio
+model:
+color: "#dc4455"
+permissions:
+---
+Texto plano con las instrucciones
+```
 
 
 

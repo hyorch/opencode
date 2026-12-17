@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "implementer": {"model": "open/big/pickle"},
+    "tester": {
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "tests/*", "effect": "allow" }
+      ]
+    }
+  },
+  "permissions": [
+    { "action": "shell", "resource": "git push *", "effect": "deny" }
+  ]
+}

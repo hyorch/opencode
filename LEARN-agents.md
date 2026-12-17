@@ -13,9 +13,59 @@ https://www.youtube.com/watch?v=0hsbPBLgMKQ
 - Un agente consume 4x de un chat.
 - Multiagente multiplica el gasto de 1 agente.
 - 1 solo agente puede ser más rápido en algunas ocasiones.
+- Añadir restricciones de herramientas en **.opencode/opencode.json**
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "implementer": {"model": "open/big/pickle"},
+    "tester": {
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "tests/*", "effect": "allow" }
+      ]
+    }
+  },
+  "permissions": [
+    { "action": "shell", "resource": "git push *", "effect": "deny" }
+  ]
+}
+```
 
 
-## Paso 1
+## Consejos
+
+- Ojo con tener agentes trabajando en el mismo fichero.
+- El contexto lleno empeora el resultado: usa subagentes.
+- Hay trabajo de los subagentes, como ejecutar test, que luego puedes descargar, solamente necesitas saber si pasan.
+- Si usas muchas herramientas, MCPs o instrucciones, divide en subagentes
+- Un agente bien montando funciona mejor que varios subagentes.
+- Dividir por zonas del proyecto, no por tarea.
+- Agentes que van juntos siempre hay que fusionarlos
+- La revisión tienen que ser un agente distinto al que implementa.
+
+
+## Agentes por Rama (Claude)
+Claude nos permite gestionar la rama en la que trabaja cada agente.
+```bash
+claude --worktree nombre_rama
+```
+
+OpenCode no cuenta con una función nativa integrada en su interfaz de terminal (TUI) equivalente al comando --worktree de herramientas como Claude Code.
+Sin embargo, puedes usar git worktree con OpenCode de tres maneras principales:
+• De forma manual en terminal. Creas el worktree con Git (git worktree add -b rama ../carpeta) y luego inicias una instancia independiente de OpenCode dentro de esa nueva carpeta para trabajar en paralelo sin conflictos.
+
+
+
+## Proyecto MultiAgentes
+
+- Orquestador (Agente)
+- Implementador (subagente)
+- Tester (subagente)
+- Revisor (subagente)
+
+### Paso 1
 Crear **AGENTS.md** con la descripción del proyecto de software en un nuevo repositorio Git.  
 
 Arrancar Opencode y dar el primer promt para crear la aplicación con todas las reglas que describen la aplicación:
@@ -33,7 +83,8 @@ Versión mínima: en split(), cada persona paga total // número de personas. Na
 Cuando termines, ejecuta python -m unittest.
 ```
 
-## Paso 2. Crear Revisor
+
+### Paso 2. Crear Agente Revisor
 
 Fichero **.opencode/agents/revisor.md**.
 
@@ -47,6 +98,13 @@ permissions:
 ---
 Texto plano con las instrucciones
 ```
+
+### Paso 3. Crear Agente Implementador
+
+### Paso 4. Implementar Tester
+
+### Paso 5. Implementar Orquestador
+Implementar orquestador y probar.
 
 
 

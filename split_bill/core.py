@@ -29,8 +29,18 @@ def parse_amount(text: str) -> int:
     return int(whole) * 100 + int(fraction)
 
 
-def split(total: int, people: Iterable[str]) -> dict[str, int]:
-    """Reparte el total a partes iguales y devuelve lo que paga cada persona."""
+def split(total: int, people: Iterable[str], discount_percent: int = 0) -> dict[str, int]:
+    """Reparte el total a partes iguales y devuelve lo que paga cada persona.
+
+    Si se indica ``discount_percent`` (0-100), se descuenta ese porcentaje del
+    total antes de repartirlo. Los céntimos sobrantes se reparten de uno en uno
+    entre las primeras personas, en el orden recibido.
+    """
+    if not isinstance(discount_percent, int) or isinstance(discount_percent, bool):
+        raise ValueError(f"Descuento no válido: {discount_percent!r}")
+    if not 0 <= discount_percent <= 100:
+        raise ValueError(f"Descuento no válido: {discount_percent!r}")
+
     names = list(people)
     if not names:
         raise ValueError("Hace falta al menos una persona")
@@ -39,8 +49,14 @@ def split(total: int, people: Iterable[str]) -> dict[str, int]:
     if len(set(names)) != len(names):
         raise ValueError("Hay nombres repetidos")
 
-    share = total // len(names)
-    return {name: share for name in names}
+    discount = (total * discount_percent + 50) // 100
+    discounted_total = total - discount
+
+    base, remainder = divmod(discounted_total, len(names))
+    return {
+        name: base + (1 if index < remainder else 0)
+        for index, name in enumerate(names)
+    }
 
 
 def format_euros(cents: int) -> str:
